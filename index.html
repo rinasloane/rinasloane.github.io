@@ -80,6 +80,36 @@
       user-select: none;
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 194, 102, 0.14);
+      border-color: rgba(255, 194, 102, 0.55);
+      color: #ffc266;
+      transform: translateY(-1px);
+    }
+
     .social-links {
       display: flex;
       align-items: center;
@@ -192,7 +222,8 @@
         padding: 0 4px;
       }
 
-      .coming-soon {
+      .coming-soon,
+      .nav-link {
         font-size: 9px;
         letter-spacing: 1.5px;
         padding: 5px 12px;
@@ -226,7 +257,8 @@
     }
 
     @media (max-width: 360px) {
-      .coming-soon {
+      .coming-soon, 
+      .nav-link {
         font-size: 8px;
         padding: 4px 10px;
         letter-spacing: 1px;
@@ -246,8 +278,12 @@
 
   <div class="page-wrapper">
     <!-- Header -->
+    <!-- Header -->
     <header class="header-bar">
-      <div class="coming-soon">Coming Soon</div>
+      <div class="header-left">
+        <div class="coming-soon">Coming Soon</div>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
 
       <nav class="social-links" aria-label="Social links">
         <a href="https://www.instagram.com/rinasloane" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
