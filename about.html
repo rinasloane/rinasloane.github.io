@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>About | Rina Sloane</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=5">
+
+  <!-- Font Awesome CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Fixed Ambient Amber Glow */
+    .ambient-glow {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90vw;
+      max-width: 850px;
+      height: 80vh;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(255, 185, 75, 0.28) 0%,
+        rgba(255, 120, 20, 0.16) 40%,
+        rgba(0, 0, 0, 0) 72%
+      );
+      filter: blur(70px);
+      -webkit-filter: blur(70px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      animation: glowPulse 5s ease-in-out infinite alternate, fadeIn 1.2s ease-out 0.3s forwards;
+    }
+
+    /* Layout Wrapper */
+    .page-wrapper {
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      padding: max(20px, env(safe-area-inset-top))
+               max(24px, env(safe-area-inset-right))
+               max(40px, env(safe-area-inset-bottom))
+               max(24px, env(safe-area-inset-left));
+    }
+
+    /* Header Bar */
+    .header-bar {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out 0.15s forwards;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 200, 100, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 194, 102, 0.14);
+      border-color: rgba(255, 194, 102, 0.55);
+      color: #ffc266;
+      transform: translateY(-1px);
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 22px;
+      opacity: 0.85;
+      transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .social-links a:hover {
+      color: #ffc266;
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    /* Main Content Container */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 0 24px;
+    }
+
+    /* Glassmorphism Author Card */
+    .author-card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 44px;
+      align-items: center;
+      background: rgba(15, 15, 15, 0.65);
+      border: 1px solid rgba(255, 200, 100, 0.2);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 44px;
+      box-shadow:
+        0 0 40px rgba(255, 140, 30, 0.12),
+        0 24px 60px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      animation: fadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    }
+
+    /* Author Portrait */
+    .photo-wrapper {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 200, 100, 0.28);
+      box-shadow:
+        0 0 25px rgba(255, 185, 75, 0.2),
+        0 14px 35px rgba(0, 0, 0, 0.8);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Bio Copy */
+    .bio-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ffc266;
+      margin-bottom: 10px;
+    }
+
+    .author-name {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .bio-text p {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 16px;
+    }
+
+    .bio-text p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .bio-text em {
+      color: #ffffff;
+      font-style: italic;
+    }
+
+    /* Optional Contact / Action Row */
+    .bio-actions {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    /* Keyframes */
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glowPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.94);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 760px) {
+      .author-card {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 28px 22px;
+      }
+
+      .photo-wrapper {
+        max-width: 220px;
+        margin: 0 auto;
+      }
+
+      .bio-content {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-bar {
+        padding: 0 4px;
+      }
+
+      .nav-pill {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        padding: 5px 12px;
+      }
+
+      .social-links {
+        gap: 16px;
+      }
+
+      .social-links a {
+        font-size: 18px;
+      }
+
+      .main-content {
+        padding: 32px 0 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="header-bar">
+      <a href="index.html" class="nav-pill">
+        <i class="fa-solid fa-arrow-left"></i> Book
+      </a>
+
+      <nav class="social-links" aria-label="Social links">
+        <a href="https://www.instagram.com/rinasloane" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/rinasloaneauthor" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.threads.net/@rinasloane" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+          <i class="fa-brands fa-threads"></i>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Author Bio Section -->
+    <main class="main-content">
+      <section class="author-card">
+        <!-- Upload your photo to assets/author.jpg (or delete this div if you don't want a photo yet) -->
+        <div class="photo-wrapper">
+          <img src="assets/author.jpg" alt="Rina Sloane" />
+        </div>
+
+        <div class="bio-content">
+          <div class="bio-eyebrow">About the Author</div>
+          <h1 class="author-name">Rina Sloane</h1>
+
+          <div class="bio-text">
+            <p>
+              Rina Sloane is the author of the debut novel <em>Every Lie That Held Me</em>.
+              She has a soft spot for complex characters, simmering tension, and stories that keep readers turning pages well past their bedtime.
+            </p>
+            <p>
+             She lives on the East Coast with her husband, two kids, and a 95-pound bernedoodle who offers zero help with plotting but plenty of moral support. Fueled by strong coffee, she spends her free time reading, cooking, traveling, and trying to win board game night without resorting to too much deception.
+            </p>
+          </div>
+
+          <div class="bio-actions">
+            <a href="index.html" class="nav-pill">View Cover</a>
+            <!-- Optional: replace with your email or remove -->
+            <a href="rinasloaneauthor@gmail.com" class="nav-pill">Contact</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
