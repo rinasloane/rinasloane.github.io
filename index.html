@@ -6,7 +6,7 @@
   <title>Rina Sloane | Author</title>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=5">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=6">
 
   <!-- Font Awesome CDN -->
   <link
@@ -64,6 +64,12 @@
       animation: fadeIn 0.8s ease-out 0.2s forwards;
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .coming-soon {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 200, 100, 0.25);
@@ -78,12 +84,6 @@
       border-radius: 999px;
       white-space: nowrap;
       user-select: none;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     .nav-link {
@@ -172,8 +172,8 @@
       position: relative;
       z-index: 2;
       width: auto;
-      height: calc(100dvh - 120px);
-      max-height: calc(100dvh - 120px);
+      height: calc(100dvh - 185px);
+      max-height: calc(100dvh - 185px);
       max-width: 90vw;
       object-fit: contain;
       border-radius: 4px;
@@ -186,6 +186,64 @@
 
       opacity: 0;
       animation: fadeInScale 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Bottom Action Bar */
+    .action-bar {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      z-index: 10;
+      padding-top: 8px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out 0.35s forwards;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    /* Primary: Warm Amber (Amazon Pre-Order) */
+    .cta-primary {
+      background: linear-gradient(135deg, #ffc266, #e68a1e);
+      color: #000000;
+      border: 1px solid rgba(255, 210, 130, 0.6);
+      box-shadow: 0 0 20px rgba(255, 165, 50, 0.3);
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(255, 175, 65, 0.55);
+    }
+
+    /* Secondary: Glassmorphism (Goodreads) */
+    .cta-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 200, 100, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+    }
+
+    .cta-secondary:hover {
+      background: rgba(255, 194, 102, 0.14);
+      border-color: rgba(255, 194, 102, 0.6);
+      color: #ffc266;
+      transform: translateY(-2px);
     }
 
     /* Keyframes */
@@ -248,16 +306,26 @@
         width: auto;
         height: auto;
         max-width: 86vw;
-        max-height: calc(100dvh - 130px);
+        max-height: calc(100dvh - 195px);
         box-shadow: 
           0 0 25px rgba(255, 205, 110, 0.4),
           0 0 60px rgba(255, 140, 30, 0.5),
           0 15px 35px rgba(0, 0, 0, 0.9);
       }
+
+      .cta-btn {
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        padding: 9px 16px;
+      }
     }
 
     @media (max-width: 360px) {
-      .coming-soon, 
+      .header-left {
+        gap: 6px;
+      }
+
+      .coming-soon,
       .nav-link {
         font-size: 8px;
         padding: 4px 10px;
@@ -271,6 +339,11 @@
       .social-links a {
         font-size: 16px;
       }
+
+      .cta-btn {
+        font-size: 9px;
+        padding: 8px 14px;
+      }
     }
   </style>
 </head>
@@ -278,10 +351,9 @@
 
   <div class="page-wrapper">
     <!-- Header -->
-    <!-- Header -->
     <header class="header-bar">
       <div class="header-left">
-        <div class="coming-soon">Coming Soon</div>
+        <div class="coming-soon">Out February 9</div>
         <a href="about.html" class="nav-link">About</a>
       </div>
 
@@ -306,6 +378,16 @@
         class="hero"
       />
     </main>
+
+    <!-- Pre-Order & Goodreads Links -->
+    <div class="action-bar">
+      <a href="https://www.amazon.com/dp/B0HWSNV2QB?th=1" target="_blank" rel="noopener noreferrer" class="cta-btn cta-primary">
+        <i class="fa-brands fa-amazon"></i> Pre-Order on Amazon
+      </a>
+      <a href="https://www.goodreads.com/book/show/270015682-every-lie-that-held-me" target="_blank" rel="noopener noreferrer" class="cta-btn cta-secondary">
+        <i class="fa-brands fa-goodreads-g"></i> Add to Goodreads
+      </a>
+    </div>
   </div>
 
 </body>
