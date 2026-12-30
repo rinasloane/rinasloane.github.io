@@ -113,6 +113,21 @@
       transform: translateY(-1px);
     }
 
+    .nav-pill-primary {
+      background: linear-gradient(135deg, #ffc266, #e68a1e);
+      border-color: rgba(255, 210, 130, 0.6);
+      color: #000000;
+      box-shadow: 0 0 18px rgba(255, 165, 50, 0.28);
+    }
+
+    .nav-pill-primary:hover {
+      background: linear-gradient(135deg, #ffc266, #e68a1e);
+      border-color: rgba(255, 220, 150, 0.85);
+      color: #000000;
+      box-shadow: 0 0 26px rgba(255, 175, 65, 0.5);
+      transform: translateY(-2px);
+    }
+
     .social-links {
       display: flex;
       align-items: center;
@@ -349,9 +364,15 @@
           </div>
 
           <div class="bio-actions">
-            <a href="index.html" class="nav-pill">View Cover</a>
-            <!-- Optional: replace with your email or remove -->
-            <a href="mailto:rinasloaneauthor@gmail.com" class="nav-pill">Contact</a>
+            <a href="https://www.amazon.com/dp/B0HWSNV2QB?th=1" target="_blank" rel="noopener noreferrer" class="nav-pill nav-pill-primary">
+              <i class="fa-brands fa-amazon"></i> Pre-Order on Amazon
+            </a>
+            <a href="https://www.goodreads.com/book/show/270015682-every-lie-that-held-me" target="_blank" rel="noopener noreferrer" class="nav-pill">
+              <i class="fa-brands fa-goodreads-g"></i> Goodreads
+            </a>
+            <a href="mailto:rinasloaneauthor@gmail.com" class="nav-pill">
+              <i class="fa-regular fa-envelope"></i> Contact
+            </a>
           </div>
         </div>
       </section>
